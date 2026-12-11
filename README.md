@@ -17,7 +17,7 @@ Built for the **Superteam Long Tail hackathon, AI Agents track**
 ## The problem
 
 An agent that swaps 10B BONK for USDC gets a Jupiter quote — but is that quote
-fair? On 11 Dec 2026 a live 10B BONK quote came back **$103.53 below** the
+fair? On 11 Dec 2026 a live 10B BONK quote came back **$114.56 below** the
 CoinGecko market value across a 4-hop route. Without a check, the agent just
 takes it. QuoteGuard is the check that runs first.
 
@@ -35,8 +35,9 @@ CoinGecko price (the market) ───┘
    (`/onchain/networks/solana/tokens/{address}`), cross-checked against the
    CoinGecko market price (`/simple/price`). If CoinGecko's own two prices
    disagree, the verdict says so and softens — a stale reference must never
-   block a good trade on its own. (Observed live: onchain SOL $58.37 vs market
-   $57.84 while SOL fell — the onchain price lagged ~1%.)
+   block a good trade on its own. (Observed live on 11 Dec: onchain BONK
+   $0.00000188 vs market $0.00000187, and onchain SOL $58.37 vs market
+   $57.84 during a fast fall — the onchain price lags up to ~1%.)
 3. **Verdict** — PASS / FLAG / BLOCK, plus price impact, route hops, USD
    shortfall vs the CoinGecko value, a liquidity note from the token's top
    pool, and a `sources[]` array citing every endpoint + timestamp.
@@ -70,12 +71,10 @@ Known symbols: `SOL USDC USDT BONK JUP WIF RAY` — or pass any mint address.
 ### Example output (live)
 
 ```
-PASS — 1 SOL → 57.801900 USDC
-  CoinGecko SOL (onchain): $58.3712 | quote-implied: $57.8920 | gap: -0.821% (market gap: -0.048%)
-  Price impact: 0.0002% | route: Scorch | shortfall: $0.4792
-  • onchain reference gap -0.821% would FLAG on its own
-  • CoinGecko market price ($57.81) puts the gap at -0.048% — verdict softened to PASS
-  • CoinGecko sources disagree: onchain SOL $58.37 vs market $57.81 (0.97%) — the reference price itself is moving
+PASS — 1 SOL → 58.256508 USDC
+  CoinGecko SOL (onchain): $58.0711 | quote-implied: $58.3536 | gap: +0.486% (market gap: +0.048%)
+  Price impact: 0.00012% | route: BisonFi | shortfall: $-0.2825
+  • gap 0.486% is within the 0.5% pass limit
   Sources: coingecko-onchain-token, coingecko-onchain-token, jupiter-quote, coingecko-onchain-pool — Data by CoinGecko API
 ```
 
@@ -154,8 +153,8 @@ dashboard home/history/check endpoints.
 
 ## Demo video
 
-≤3 min walkthrough (2:22, 1280×720): problem → CLI check → FLAG case → MCP
-→ dashboard. File: [`demo/demo-video.mp4`](demo/demo-video.mp4) — a
+≤3 min walkthrough (2:05, 1280×720): problem → CLI check → verdict hero
+→ stored FLAG in history → close. File: [`demo/demo-video.mp4`](demo/demo-video.mp4) — a
 slide-based screencast built from real screenshots and verbatim live CLI
 output (silent; narration script below). Script:
 [`demo/demo-script.md`](demo/demo-script.md). A live-narrated re-record can
