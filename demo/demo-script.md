@@ -7,7 +7,7 @@ run on 11 Dec 2026 — nothing staged.
 ## 0:00–0:20 — The problem
 - "AI agents trade on Solana all day. They take a Jupiter quote and trust it."
 - "But a quote can fill far from the real market price — and the agent never
-  knows. On 11 Dec, a 10-billion BONK quote came back $150 below the
+  knows. On 11 Dec, a 10-billion BONK quote came back $103.53 below the
   CoinGecko market value, across 4 hops."
 - Show: title card / dashboard.
 
@@ -20,7 +20,7 @@ run on 11 Dec 2026 — nothing staged.
 
 ## 0:55–1:25 — The FLAG case (why it matters)
 - Run: `node src/cli.mjs check --in BONK --out USDC --amount-human 10000000000`
-- "Same command, bigger size: FLAG. Gap -0.81%, 4 hops, shortfall $150.
+- "Same command, bigger size: FLAG. Gap -0.56%, 4 hops, shortfall $103.53.
   The agent sees this BEFORE trading — that's the whole product."
 - Mention exit codes: 0 PASS / 1 FLAG / 2 BLOCK, so an agent can gate itself.
 

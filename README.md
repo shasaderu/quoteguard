@@ -17,7 +17,7 @@ Built for the **Superteam Long Tail hackathon, AI Agents track**
 ## The problem
 
 An agent that swaps 10B BONK for USDC gets a Jupiter quote — but is that quote
-fair? On 11 Dec 2026 a live 10B BONK quote came back **$150 below** the
+fair? On 11 Dec 2026 a live 10B BONK quote came back **$103.53 below** the
 CoinGecko market value across a 4-hop route. Without a check, the agent just
 takes it. QuoteGuard is the check that runs first.
 
@@ -36,7 +36,7 @@ CoinGecko price (the market) ───┘
    CoinGecko market price (`/simple/price`). If CoinGecko's own two prices
    disagree, the verdict says so and softens — a stale reference must never
    block a good trade on its own. (Observed live: onchain SOL $58.37 vs market
-   $57.73 while SOL fell — the onchain price lagged ~1%.)
+   $57.84 while SOL fell — the onchain price lagged ~1%.)
 3. **Verdict** — PASS / FLAG / BLOCK, plus price impact, route hops, USD
    shortfall vs the CoinGecko value, a liquidity note from the token's top
    pool, and a `sources[]` array citing every endpoint + timestamp.
