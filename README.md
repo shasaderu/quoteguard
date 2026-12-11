@@ -154,7 +154,9 @@ dashboard home/history/check endpoints.
 ## Demo video
 
 ≤3 min walkthrough (2:05, 1280×720): problem → CLI check → verdict hero
-→ stored FLAG in history → close. File: [`demo/demo-video.mp4`](demo/demo-video.mp4) — a
+→ stored FLAG in history → close. Watch it here:
+[https://www.youtube.com/watch?v=0sl_BLpsSNI](https://www.youtube.com/watch?v=0sl_BLpsSNI)
+(unlisted). File: [`demo/demo-video.mp4`](demo/demo-video.mp4) — a
 slide-based screencast built from real screenshots and verbatim live CLI
 output (silent; narration script below). Script:
 [`demo/demo-script.md`](demo/demo-script.md). A live-narrated re-record can
